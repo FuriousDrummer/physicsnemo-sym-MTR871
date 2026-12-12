@@ -25,10 +25,15 @@ defaults :
 
 scheduler:
   decay_rate: 0.95
-  decay_steps: 2000
+  decay_steps: 300 #adapté au nombre de pas de 30000
+
+arch: #change le modele d'origine pour un modele plus leger, suffit pour apprendre 1 profil en 5 fois moins de calcul
+  fully_connected:
+    layer_size: 256
+    nr_layers: 5
 
 training:
-  rec_results_freq : 1000
+  rec_results_freq : 5000
   rec_constraint_freq: 10000
   max_steps : 30000
 
@@ -37,8 +42,10 @@ batch_size:
   outlet: 256
   top_bot: 256
   airfoil: 400
-  interior_far_field: 7000
-  interior_near_field: 7000
+  interior_far_field: 2000 #abaissé pour accelerer
+  interior_near_field: 4000 #abaissé pour accelerer
+
+save_filetypes: "vtk,np" #pour calculer cl cd etc...
 
 cuda_graphs: False
   ##run_mode: eval
