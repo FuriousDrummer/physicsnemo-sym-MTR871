@@ -27,22 +27,29 @@ def load(name):
 def ordered_contour(X, Y, alpha):
     """Range les points tires au hasard sur le profil en un contour ferme.
 
+    0. On retire les points en double (meme position) : ils rendraient une normale indefinie.
     1. On revient dans le repere du profil non tourne (rotation inverse).
     2. On separe extrados et intrados de part et d'autre de la ligne de cambrure.
     3. Extrados du bord de fuite au bord d'attaque, puis intrados du bord d'attaque au bord de fuite.
     """
+    _, keep = np.unique(np.round(np.c_[X, Y], 7), axis=0, return_index=True)
+    keep = np.sort(keep)
     ca, sa = np.cos(alpha), np.sin(alpha)
     xl = ca * X + sa * Y
     yl = -sa * X + ca * Y
-    up = yl >= _camber(np.clip(xl, 0.0, 1.0), CAMBER, LOC_CAMBER)
-    iu = np.where(up)[0][np.argsort(-xl[up])]
-    il = np.where(~up)[0][np.argsort(xl[~up])]
+    up = np.zeros(len(X), dtype=bool)
+    up[keep] = yl[keep] >= _camber(np.clip(xl[keep], 0.0, 1.0), CAMBER, LOC_CAMBER)
+    ku, kl = keep[up[keep]], keep[~up[keep]]
+    iu = ku[np.argsort(-xl[ku])]
+    il = kl[np.argsort(xl[kl])]
     order = np.concatenate([iu, il])
     # normales sortantes calculees sur le polygone ordonne (contour parcouru dans le sens direct)
     x, y = X[order], Y[order]
     tx = np.roll(x, -1) - np.roll(x, 1)
     ty = np.roll(y, -1) - np.roll(y, 1)
     nrm = np.hypot(tx, ty)
+    ok = nrm > 0
+    order, x, y, tx, ty, nrm = order[ok], x[ok], y[ok], tx[ok], ty[ok], nrm[ok]
     return order, x, y, ty / nrm, -tx / nrm, xl[order], up[order]
 
 
@@ -53,6 +60,9 @@ for i, a_deg in CASES.items():
     ff = load(f"far_field_{i}")
     order, x, y, nx, ny, xc, upper = ordered_contour(b["x"].ravel(), b["y"].ravel(), alpha)
     g = {k: b[k].ravel()[order] for k in ["p", "u__x", "u__y", "v__x", "v__y"]}
+    vit_paroi = np.hypot(b["u"].ravel()[order], b["v"].ravel()[order])
+    print(f"  [{len(order)} points de paroi] vitesse a la paroi (doit etre ~0) : "
+          f"moyenne {vit_paroi.mean():.3e}, max {vit_paroi.max():.3e}")
     p_inf = ff["p"].ravel()[ff["x"].ravel() < -2.0].mean()  # pression moyenne pres de l'entree
     r = coefficients(x, y, nx, ny, g["p"], g["u__x"], g["u__y"], g["v__x"], g["v__y"],
                      p_inf, 1.0 / REYNOLDS, alpha, xc, upper)
