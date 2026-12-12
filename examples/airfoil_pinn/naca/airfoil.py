@@ -251,9 +251,8 @@ def run(cfg: PhysicsNeMoConfig) -> None:
                 "camber": camber_inference * np.ones_like(sample_near_field["y"]),
                 "thickness": thickness_inference * np.ones_like(sample_near_field["y"]),
             },
-            output_names=["u", "v", "p", "u__x", "u__y", "v__x", "v__y"], #ajoute des derivees pour le calcul de Cd et Cl
+            output_names=["u", "v", "p"],
             batch_size=n_boundary_points,
-            requires_grad=True,
             plotter=InferencerPlotter(),
         )
         domain.add_inferencer(grid_inference, f"near_field_{inferencer_id + 1}")
@@ -282,8 +281,9 @@ def run(cfg: PhysicsNeMoConfig) -> None:
                 "camber": camber_inference * np.ones_like(sample_far_field["y"]),
                 "thickness": thickness_inference * np.ones_like(sample_far_field["y"]),
             },
-            output_names=["u", "v", "p"],
-            batch_size=n_interior_points,
+            output_names=["u", "v", "p", "u__x", "u__y", "v__x", "v__y"], #ajoute des derivees pour le calcul de Cd et Cl
+            batch_size=n_boundary_points,
+            requires_grad=True,
             plotter=InferencerPlotter(),
         )
         domain.add_inferencer(grid_inference, f"far_field_{inferencer_id + 1}")
