@@ -25,7 +25,8 @@ defaults :
 
 scheduler:
   decay_rate: 0.95
-  decay_steps: 300 #adapté au nombre de pas de 30000
+  decay_steps: 1000
+  #adapté au nombre de pas de 100000 au lieu de 1000000
 
 arch: #change le modele d'origine pour un modele plus leger, suffit pour apprendre 1 profil en 5 fois moins de calcul
   fully_connected:
@@ -35,7 +36,7 @@ arch: #change le modele d'origine pour un modele plus leger, suffit pour apprend
 training:
   rec_results_freq : 5000
   rec_constraint_freq: 10000
-  max_steps : 30000
+  max_steps : 100000
 
 batch_size:
   inlet: 256
