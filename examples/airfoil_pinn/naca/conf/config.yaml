@@ -30,13 +30,13 @@ scheduler:
 training:
   rec_results_freq : 1000
   rec_constraint_freq: 10000
-  max_steps : 1000000
+  max_steps : 30000
 
 batch_size:
-  inlet: 640
-  outlet: 640
-  top_bot: 640
-  airfoil: 512
+  inlet: 256
+  outlet: 256
+  top_bot: 256
+  airfoil: 400
   interior_far_field: 7000
   interior_near_field: 7000
 
