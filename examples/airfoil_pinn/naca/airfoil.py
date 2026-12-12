@@ -47,9 +47,9 @@ def run(cfg: PhysicsNeMoConfig) -> None:
     # A range of min/max values for the airfoil parameters
     # fmt: off
     parameterization = Parameterization({
-        Parameter("alpha"): (-0.2, 0.0),  # Angle of attack, in radians
-        Parameter("camber"): (0.0, 0.2),  # Airfoil camber, as a fraction of chord
-        Parameter("thickness"): (0.1, 0.2),  # Airfoil thickness, as a fraction of chord
+        Parameter("alpha"): (-0.14, 0.0),  # Angle of attack, in radians (0-8deg)
+        Parameter("camber"): (0.0, 0.0),  # Airfoil camber, as a fraction of chord (0012)
+        Parameter("thickness"): (0.12, 0.12),  # Airfoil thickness, as a fraction of chord (seulement pour 0012 et 4412)
     })
     # fmt: on
 
@@ -252,7 +252,7 @@ def run(cfg: PhysicsNeMoConfig) -> None:
                 "thickness": thickness_inference * np.ones_like(sample_near_field["y"]),
             },
             output_names=["u", "v", "p"],
-            batch_size=n_boundary_points,
+            batch_size=n_interior_points,
             plotter=InferencerPlotter(),
         )
         domain.add_inferencer(grid_inference, f"near_field_{inferencer_id + 1}")
@@ -266,8 +266,9 @@ def run(cfg: PhysicsNeMoConfig) -> None:
                 "camber": camber_inference * np.ones_like(sample_boundary["y"]),
                 "thickness": thickness_inference * np.ones_like(sample_boundary["y"]),
             },
-            output_names=["u", "v", "p"],
+            output_names=["u", "v", "p", "u__x", "u__y", "v__x", "v__y"],  # gradients a la paroi pour le frottement (Cd)
             batch_size=n_boundary_points,
+            requires_grad=True,
             plotter=InferencerPlotter(),
         )
         domain.add_inferencer(grid_inference, f"boundary_{inferencer_id + 1}")
@@ -281,9 +282,8 @@ def run(cfg: PhysicsNeMoConfig) -> None:
                 "camber": camber_inference * np.ones_like(sample_far_field["y"]),
                 "thickness": thickness_inference * np.ones_like(sample_far_field["y"]),
             },
-            output_names=["u", "v", "p", "u__x", "u__y", "v__x", "v__y"], #ajoute des derivees pour le calcul de Cd et Cl
-            batch_size=n_boundary_points,
-            requires_grad=True,
+            output_names=["u", "v", "p"],
+            batch_size=n_interior_points,
             plotter=InferencerPlotter(),
         )
         domain.add_inferencer(grid_inference, f"far_field_{inferencer_id + 1}")
