@@ -293,10 +293,10 @@ def run(cfg: PhysicsNeMoConfig) -> None:
     add_inferencer(alpha_inference=0.0, camber_inference=0.0, thickness_inference=0.12)
 
     # Nos cas de test : NACA 0012 à 2, 4, 6 et 8 degrés (le cas 0° est la ligne au-dessus)
-    add_inferencer(alpha_inference=-np.deg2rad(2), camber_inference=0.0, thickness_inference=0.12)
-    add_inferencer(alpha_inference=-np.deg2rad(4), camber_inference=0.0, thickness_inference=0.12)
-    add_inferencer(alpha_inference=-np.deg2rad(6), camber_inference=0.0, thickness_inference=0.12)
-    add_inferencer(alpha_inference=-np.deg2rad(8), camber_inference=0.0, thickness_inference=0.12)
+    add_inferencer(alpha_inference=-np.deg2rad(2), camber_inference=0.04, thickness_inference=0.12)
+    add_inferencer(alpha_inference=-np.deg2rad(4), camber_inference=0.04, thickness_inference=0.12)
+    add_inferencer(alpha_inference=-np.deg2rad(6), camber_inference=0.04, thickness_inference=0.12)
+    add_inferencer(alpha_inference=-np.deg2rad(8), camber_inference=0.04, thickness_inference=0.12)
 
     ##############
     # Solver
