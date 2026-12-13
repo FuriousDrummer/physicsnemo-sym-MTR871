@@ -48,7 +48,7 @@ def run(cfg: PhysicsNeMoConfig) -> None:
     # fmt: off
     parameterization = Parameterization({
         Parameter("alpha"): (-0.14, 0.0),  # Angle of attack, in radians (0-8deg)
-        Parameter("camber"): (0.0, 0.0),  # Airfoil camber, as a fraction of chord (0012)
+        Parameter("camber"): (0.04, 0.04),  # Airfoil camber, as a fraction of chord (4412)
         Parameter("thickness"): (0.12, 0.12),  # Airfoil thickness, as a fraction of chord (seulement pour 0012 et 4412)
     })
     # fmt: on
