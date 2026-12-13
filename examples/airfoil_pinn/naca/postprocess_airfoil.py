@@ -8,7 +8,7 @@ import csv
 import numpy as np
 from naca_surface import coefficients, _camber
 
-REYNOLDS = 50e3
+REYNOLDS = 1e3
 OUT = "outputs/airfoil/inferencers/"
 
 # profil entraine (memes valeurs que dans airfoil.py)
