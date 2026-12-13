@@ -89,7 +89,7 @@ def run(cfg: PhysicsNeMoConfig) -> None:
     ###########
     u_inlet = 1.0
     chord = 1.0
-    reynolds_number = 50e3
+    reynolds_number = 1e3
     nu = u_inlet * chord / reynolds_number  # kinematic viscosity
 
     navier_stokes = NavierStokes(nu=nu, rho=1.0, dim=2, time=False)
