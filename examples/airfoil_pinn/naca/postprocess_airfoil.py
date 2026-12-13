@@ -12,7 +12,7 @@ REYNOLDS = 50e3
 OUT = "outputs/airfoil/inferencers/"
 
 # profil entraine (memes valeurs que dans airfoil.py)
-CAMBER, THICKNESS = 0.0, 0.12   # NACA 0012 ; mettre 0.04 pour la branche NACA 4412
+CAMBER, THICKNESS = 0.04, 0.12   # NACA 4412
 LOC_CAMBER = 0.4
 NACA = f"naca{round(CAMBER * 100)}4{round(THICKNESS * 100):02d}" if CAMBER > 0 else f"naca00{round(THICKNESS * 100):02d}"
 
